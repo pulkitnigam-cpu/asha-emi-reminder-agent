@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Asha: EMI reminder voice agent (student project)</title>
+<style>
+body{margin:0;background:#fafafa;color:#1b1f23;font:17px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:48px 24px}
+h1{font-size:32px;line-height:1.2;margin:0 0 12px}
+h2{font-size:19px;margin:32px 0 8px}
+.call{margin:28px 0;min-height:80px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #d9dce0;vertical-align:top}
+.note{color:#5b6470;font-size:15px}
+a{color:#0b5c4a}
+</style>
+</head>
+<body>
+<main>
+<h1>Talk to Asha</h1>
+<p>Asha is an automated voice agent that makes EMI reminder calls in English and Hindi. Click the button, allow the microphone, and answer as the borrower.</p>
+<div class="call">
+<bolna-widget agent-id="4ecb052f-8ac2-43c6-942c-90a350ae3996" public-key="pk_b870794dffbb1abfab49ef8ae19f2888" variant="card" color="#0d4038" heading="Talk to Asha" subheading="English or Hindi"></bolna-widget>
+</div>
+<h2>Test details to use</h2>
+<table>
+<tr><th>Situation</th><th>Loan ID</th><th>Date of birth</th></tr>
+<tr><td>EMI due</td><td>LN-300301</td><td>15 July 1990</td></tr>
+<tr><td>Already paid</td><td>LN-300302</td><td>27 February 1986</td></tr>
+<tr><td>Overdue</td><td>LN-300303</td><td>9 September 1982</td></tr>
+</table>
+<p class="note">Calls are recorded. Use only the test details above, never real ones.</p>
+<p class="note">Student project by Pulkit Nigam, Mesa School. It uses a mock loan API and made-up data, and is not affiliated with or endorsed by Bajaj Finance. <a href="https://github.com/pulkitnigam-cpu/asha-emi-reminder-agent">See the project on GitHub</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

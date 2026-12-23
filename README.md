@@ -4,6 +4,8 @@ Asha is an outbound voice agent built on [Bolna](https://www.bolna.ai) for a Baj
 
 Built by Pulkit Nigam for the Mesa School Voice AI final build, 23 December 2026. It uses a mock loan API and mock data. It is not affiliated with or endorsed by Bajaj Finance.
 
+**[Talk to Asha](https://pulkitnigam-cpu.github.io/asha-emi-reminder-agent/)** in your browser. No login needed.
+
 ## How a call goes
 
 1. Asha says who she is, that she is automated and that the call is recorded, then asks for the account holder.
@@ -27,6 +29,7 @@ Built by Pulkit Nigam for the Mesa School Voice AI final build, 23 December 2026
 | `tests/eval_set.md` | The test plan, written before testing |
 | `tests/api_check.md` | Direct checks of the loan API |
 | `docs/architecture.md` | Architecture diagram |
+| `docs/index.html` | The public call page. Its `pk_` key is a Bolna web widget key, made for public pages |
 | `docs/components.md` | Components map |
 
 ## Set it up
