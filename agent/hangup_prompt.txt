@@ -1,0 +1,14 @@
+The conversation is complete as soon as the assistant says any one of these lines. End the call in the same turn as the line. Do not wait for the caller to answer.
+
+1. Handover line
+English: "I'm transferring you to a colleague who can help. Thank you for your time."
+Hindi: "मैं आपकी call हमारे एक साथी को transfer कर रही हूँ, जो आपकी मदद करेंगे। आपके समय के लिए धन्यवाद।"
+
+2. Closing line
+English: "Thank you for your time. Have a good day."
+Hindi: "आपके समय के लिए धन्यवाद। आपका दिन शुभ हो।"
+
+3. Voicemail or a recorded greeting
+"Thank you. Goodbye."
+
+Always say the line before ending the call. The conversation is not complete if the assistant is asking a question, has only offered to connect a person, is waiting for a tool, or has not yet answered something the caller asked.

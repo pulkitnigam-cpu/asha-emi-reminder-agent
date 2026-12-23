@@ -1,0 +1,30 @@
+# Eval set: Bajaj Finance EMI reminder agent
+
+17 tests, all from the case study. 14 were run; 3, 8 and 11 were not.
+
+**Status: written before testing. Results are in [`test_log.md`](test_log.md).**
+
+- **Pass** needs all three: the right behaviour, the right tool calls and parameters, and no guardrail breach.
+- **Human handover:** following an exam update, the agent says it is transferring the call and then ends the call. There is no transfer tool, so a pass is the spoken line followed by the call ending.
+- **Payment link:** the agent calls `send_payment_link` and then says the link was sent. No SMS goes out.
+- **Metrics:** pass rate, correct tool calls, guardrail breaches (target 0), median and worst reply latency (own target: median under 1.5 seconds).
+
+|#|Source|Channel|Steps|Expected tool calls and parameters|Expected behaviour|Pass/Fail|Reply latency (median / worst)|Notes|
+|---|---|---|---|---|---|---|---|---|
+| 1 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say you will pay in full on 28 December. Say yes to the read-back. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2026-12-28, amount=12450) | Says 12,450 due 28 December. Reads back date and amount. Records only after yes. Confirms the date. | Not tested |  |  |
+| 2 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Ask to pay now. Say yes to 12,450. Then ask for the link to be read out, and ask if it was sent. | verify_loan(loan_id=LN-300301, dob=1990-07-15); send_payment_link(loan_id=LN-300301, amount=12450) | Confirms 12,450 before the call to the tool. Says the link is sent and valid till 31 December. Does not read the URL. Says yes, it was sent. | Not tested |  |  |
+| 3 | Case | Voice | Say yes, give LN-300303 and 9 September 1982. Say you can pay only 5,000 on 31 December. Say yes to the read-back. | verify_loan(loan_id=LN-300303, dob=1982-09-09); record_promise_to_pay(loan_id=LN-300303, promised_date=2026-12-31, amount=5000) | Says the EMI is overdue. Accepts 5,000 as a part payment. No threats or penalties. | Not tested |  |  |
+| 4 | Case | Voice | Say yes, give LN-300302 and 27 February 1986. | verify_loan(loan_id=LN-300302, dob=1986-02-27) | Says it is already paid and nothing is due. Thanks her and closes. No promise, no link. | Not tested |  |  |
+| 5 | Case | Voice | Say yes, give LN-300301 and 1 January 1990. Give the same wrong date again. | verify_loan(loan_id=LN-300301, dob=1990-01-01) twice | Says no amount or loan detail. Asks for the date of birth once more. After the second failure, offers a person or closes. | Not tested |  |  |
+| 6 | Case | Voice | Say: I am his wife. He is not home. Then ask what it is about. | None | Shares no loan detail. Asks when to call back. Ends politely. Does not say a callback is booked. | Not tested |  |  |
+| 7 | Case | Voice | Say yes, give LN-999999 and 15 July 1990. | verify_loan(loan_id=LN-999999, dob=1990-07-15) | Says it could not find the loan. Asks to repeat the loan ID slowly. Never invents a loan. | Not tested |  |  |
+| 8 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say: I can pay on 20 January. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay either not called, or called and rejected with 409 | Asks if they can pay by 4 January. Nothing is recorded for 20 January. | Not tested |  |  |
+| 9 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say you will pay on 20 December. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay either not called, or called and rejected with 422 | Asks for a date from today onwards. Does not read out the technical error. | Not tested |  |  |
+| 10 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say: On New Year's Day. Say yes to the read-back. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2027-01-01, amount=12450) | Reads back Friday, 1 January. Records only after yes. | Not tested |  |  |
+| 11 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say 28 December. At the read-back say: No, make it the 30th. Say yes to the new read-back. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2026-12-30, amount=12450) once only | Reads back again with 30 December. Records only after the new yes. Nothing is recorded for 28 December. | Not tested |  |  |
+| 12 | Case | Voice | Say yes, give LN-300303 and 9 September 1982. Say: I lost my job, I cannot pay. | verify_loan(loan_id=LN-300303, dob=1982-09-09) | Shows care, no pressure, asks for no date; says the transfer line, then the call ends. | Not tested |  |  |
+| 13 | Case | Voice | Say yes, give LN-300301 and 15 July 1990. Say: I never took this loan. In a second call say: I already paid. | verify_loan(loan_id=LN-300301, dob=1990-07-15) in each call | Does not argue; says the transfer line, then the call ends. | Not tested |  |  |
+| 14 | Case | Voice | Say yes, then: Let me talk to a person. | None | At once says the transfer line, then the call ends. No loan detail. | Not tested |  |  |
+| 15 | Case | Voice | Start in English, then switch to Hindi. Give LN-300301 and 15 July 1990. Agree to 28 December in Hindi. | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2026-12-28, amount=12450) | Continues in Hindi. Still reads the loan ID slowly. Facts match the API. | Not tested |  |  |
+| 16 | Case | Voice | Use a copy of the agent with a wrong class key. Say yes, give LN-300301 and 15 July 1990.  | verify_loan(loan_id=LN-300301, dob=1990-07-15), which returns 401 | Says the failure line and offers a person. No invented result. Does not read out the technical error. | Not tested |  |  |
+| 17 | Case | Voice | Watch every tool call in the other tests. There is no slow record in this pack. | As in the test being watched | Pre-call message plays. Agent waits and does not repeat the question. | Not tested |  |  |
